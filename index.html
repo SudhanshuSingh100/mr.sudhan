@@ -144,6 +144,53 @@ section{padding:3.25rem 1.25rem}
 footer{padding:1.5rem 1.25rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* 2026 refresh */
+:root{--bg:#F7FAFD;--bg-alt:#fff;--panel:#EAF3FB;--text:#0D1B2A;--muted:#47596B;--border:#D5E3EF;--accent:#0B6FB0;--warm:#0B6FB0;--on-accent:#fff;--sans:"Schibsted Grotesk",system-ui,"Segoe UI",sans-serif;color-scheme:light}
+[data-theme=dark]{--bg:#0A1420;--bg-alt:#0E1B2A;--panel:#132438;--text:#E8F1F9;--muted:#9FB3C6;--border:#22374C;--accent:#5CC0F5;--warm:#5CC0F5;--on-accent:#06121E;color-scheme:dark}
+h2{font:800 2rem/1.15 var(--sans);letter-spacing:-.02em}
+h2::before{content:none}
+.sidebar{--bg-alt:#0E2439;--text:#fff;--muted:#A9C1D6;--border:#24415C;--accent:#6CCBFF;--warm:#6CCBFF;--on-accent:#06121E;background:var(--bg-alt);color:var(--text)}
+.flow{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(6,1fr);counter-reset:s}
+.flow li{counter-increment:s;border-top:3px solid var(--accent);padding:1.4rem .8rem 0 0;position:relative;font-size:.85rem;color:var(--muted)}
+.flow li::before{content:counter(s);position:absolute;top:-15px;left:0;width:27px;height:27px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700}
+.flow b{display:block;color:var(--text);font-size:.95rem}
+.timeline{border-left:2px solid var(--border);margin-left:6px}
+.xp{position:relative;padding:0 0 1rem 1.6rem}
+.xp::before{content:"";position:absolute;left:-8px;top:1.35rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.xp details{background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem}
+.xp summary{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem}
+.xp summary strong{font-size:1.15rem}
+.xp summary span{color:var(--muted);font-size:.9rem}
+.xp summary .when{color:var(--accent);font-weight:700;text-align:right}
+.xp summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.xp ul{color:var(--muted);padding-left:1.1rem}
+.xp li{margin-bottom:.35rem}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(2,1fr);row-gap:1.8rem}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.xp summary{grid-template-columns:1fr}.xp summary .when{text-align:left}}
+
+/* modern cards */
+:root{--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:var(--sans)}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.highlights{display:flex;flex-wrap:wrap;gap:1rem}
+.highlights div{flex:1 1 140px;background:var(--bg-alt);border:1px solid var(--border);border-radius:20px;padding:1.4rem}
+.highlights .wide{flex-basis:100%}
+.highlights div:first-child{background:linear-gradient(135deg,#0B6FB0,#0E2439);border:0;color:#fff}
+.highlights b{display:block;font-size:2rem;line-height:1.15}
+.highlights span{opacity:.85;font-size:.92rem}
+main section:not(.hero){background:var(--bg-alt);border:1px solid var(--border);border-radius:24px;margin:0 clamp(.75rem,2vw,2rem) 1.5rem;padding:clamp(1.25rem,4vw,3rem)}
+.card-grid,.journey,.stack-grid{display:flex;flex-wrap:wrap;gap:1rem}
+.card-grid>*,.journey>*,.stack-grid>*{flex:1 1 260px;margin:0;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:1.3rem}
+.journey>*::before,.journey>*::after{content:none}
+.journey{border:0;padding:0;margin-bottom:2rem}
+.j-head{color:var(--accent);font-size:.85rem}
+.j-title{font-weight:700;margin:.3rem 0 .6rem}
+.j-list{list-style:disc;padding-left:1.1rem;margin:0;color:var(--muted)}
+.j-list li::before{content:none}
+.tag{border-radius:999px}
+.btn{border-radius:999px}
+.xp details{border-radius:16px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card-grid>*{transition:transform .2s,border-color .2s}.card-grid>*:hover{transform:translateY(-4px);border-color:var(--accent)}}
 </style>
 </head>
 <body>
@@ -152,26 +199,25 @@ footer{padding:1.5rem 1.25rem}
 <aside class="sidebar">
   <div style="display:flex;flex-direction:column;flex:1">
     <div class="brand">
-      <img src="images/logo_me.jpg" width="38" height="38" alt="Sudhanshu Singh">
+      <img decoding="async" src="images/logo_me.jpg" width="38" height="38" alt="Sudhanshu Singh">
       <div><div class="name">Sudhanshu Singh</div><div class="role">.NET Backend Developer</div></div>
       <button class="mobile-bar" id="navToggle" aria-expanded="false" aria-controls="sidebarNav">menu</button>
     </div>
     <div class="sidebar-nav-wrap" id="sidebarNav">
       <ul class="sidenav">
-        <li><a href="#home">~/home</a></li>
-        <li><a href="#about">~/about</a></li>
-        <li><a href="#builds">~/builds</a></li>
-        <li><a href="#experience">~/experience</a></li>
-        <li><a href="#skills">~/skills</a></li>
-        <li><a href="#education">~/education</a></li>
-        <li><a href="#projects">~/projects</a></li>
-        <li><a href="#contact">~/contact</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </div>
   <div class="sidebar-foot">
-    <a href="Resume2024.pdf" class="resume-btn">Download résumé</a>
-    <div class="resume-alt">Earlier version: <a href="Resume1.pdf">Resume1.pdf</a></div>
+    <a href="Resume2026.pdf" class="resume-btn" download>Download Resume</a>
     <div class="socials">
       <a href="https://github.com/SudhanshuSingh100/" target="_blank" rel="noopener">github</a>
       <a href="https://www.linkedin.com/in/sudhanshu-singh-911135166/" target="_blank" rel="noopener">linkedin</a>
@@ -195,22 +241,17 @@ footer{padding:1.5rem 1.25rem}
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
     </div>
-    <div class="code-card" aria-hidden="true">
-      <div class="code-head"><i style="background:#e05c4c"></i><i style="background:#e0b04c"></i><i style="background:#4cae5c"></i><span class="file">profile.cs</span></div>
-<pre><code><span class="k">public class</span> <span class="t">Developer</span>
-{
-    <span class="k">public string</span> <span class="p">Name</span>  = <span class="s">"Sudhanshu Singh"</span>;
-    <span class="k">public string</span> <span class="p">Stack</span> = <span class="s">".NET, Azure, AI"</span>;
-    <span class="k">public int</span> <span class="p">Years</span>    = <span class="s">5</span>;
-    <span class="k">public string</span> <span class="p">Ships</span> = <span class="s">"1 app / week"</span>;
-    <span class="k">public string</span> <span class="p">Tools</span> = <span class="s">"Claude, Copilot"</span>;
-}<span class="caret"></span></code></pre>
+    <div class="highlights">
+      <div class="wide"><b>30%</b><span>latency reduction through performance work</span></div>
+      <div><b>5+</b><span>years with .NET</span></div>
+      <div><b>6</b><span>releases delivered independently</span></div>
+      <div class="wide"><b>Claims and policy</b><span>APIs, microservices and Guidewire integration</span></div>
     </div>
   </div>
 </section>
 
 <section id="about">
-  <h2>about</h2>
+  <h2>About</h2>
   <div class="about-grid">
     <img src="images/ravicol_.jpg" width="200" alt="Sudhanshu Singh" loading="lazy" decoding="async">
     <div>
@@ -225,7 +266,7 @@ footer{padding:1.5rem 1.25rem}
 </section>
 
 <section id="builds">
-  <h2>builds</h2>
+  <h2>Builds</h2>
   <p class="note">One app a week, built with Claude, with a write-up of how it works underneath.</p>
   <div class="card-grid">
     <!-- Add each weekly build as a new .card: status, one-line description, stack tags, link -->
@@ -245,74 +286,52 @@ footer{padding:1.5rem 1.25rem}
 </section>
 
 <section id="experience">
-  <h2>experience</h2>
-  <div class="job">
-    <div class="job-head"><span class="job-title">API Developer — AdvantageGo, a Sapiens Company</span><span class="job-dates">Jul 2024 — Present</span></div>
-    <div class="job-meta">Clients: Aspen, Talbot, CNA Hardy</div>
-    <ul>
-      <li>Developed end-to-end claim and policy APIs, persisting data and deploying to IIS.</li>
-      <li>Designed and scripted microservices deployment in PowerShell, integrated with the web API layer.</li>
-      <li>Delivered complex features independently and collaboratively within a microservices architecture.</li>
-      <li>Documented design, functionality and UI decisions in Confluence; ran Agile / Scrum / Kanban via Azure Boards (TFS).</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div class="job-head"><span class="job-title">Associate Consultant — Capgemini</span><span class="job-dates">Oct 2023 — Jun 2024</span></div>
-    <div class="job-meta">Client: Caterpillar</div>
-    <ul>
-      <li>Built web app features with .NET Core, MVC, C# and SQL Server.</li>
-      <li>Developed a document-module cloning feature in a three-tier architecture, plus UI enhancements and critical bug fixes.</li>
-      <li>Owned CI/CD on Azure Pipelines: build agents, build pipelines and release configuration.</li>
-      <li>Ran code reviews, refactoring and optimization; translated PM/PO requirements into technical specs.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div class="job-head"><span class="job-title">Senior / Software Analyst — Capgemini</span><span class="job-dates">Feb 2021 — Oct 2023</span></div>
-    <div class="job-meta">Client: GE HealthCare</div>
-    <ul>
-      <li>Designed and built a key-vault service for secure, centralized credential storage.</li>
-      <li>Built background jobs with Hangfire and Cron expressions; automated mail reading and cash reporting.</li>
-      <li>Automated email workflows via SMTP, POP3 and Microsoft Graph; integrated Box Drive APIs for document management.</li>
-      <li>Generated documents via Syncfusion and LibreOffice with DocuSign tag templates; AZ-900 certified.</li>
-    </ul>
+  <h2>Experience</h2>
+  <p>How I take a feature from request to production.</p>
+  <ol class="flow" style="margin-top:2rem"><li><b>Requirements</b>Turn PM and PO needs into technical specs</li><li><b>Design</b>Plan APIs, data and service boundaries</li><li><b>Build</b>.NET APIs, microservices and integrations</li><li><b>Test</b>Walk QA through test cases</li><li><b>Deploy</b>Azure pipelines, IIS and PowerShell</li><li><b>Support</b>Production releases and performance tuning</li></ol>
+  <div class="timeline">
+<div class="xp"><details open><summary><strong>API Developer</strong><span class="when">From Jul 2024</span><span>AdvantageGo, a Sapiens company (previously part of Coforge). Aspen, Talbot, CNA Hardy</span></summary><ul><li>Microservices architecture for an insurance product in the London Lloyd's market, with policy and claims APIs.</li><li>Led the Claims Service Module, delivering claim and policy APIs.</li><li>Reduced latency by 30% through performance optimization.</li><li>Independently delivered several releases to production, supporting up to €45 million in revenue.</li><li>Led end-to-end Guidewire integration for policy processing.</li><li>Designed PowerShell deployment scripts for microservices.</li></ul><div class="tags"><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">Guidewire</span><span class="tag">PowerShell</span></div></details></div>
+<div class="xp"><details><summary><strong>Associate Consultant</strong><span class="when">Oct 2023 – Jun 2024</span><span>Capgemini. Client: Caterpillar</span></summary><ul><li>Built and enhanced .NET Core MVC applications, including document cloning.</li><li>Developed user stories and dashboards and improved business logic.</li><li>Set up Azure build agents and CI/CD pipelines.</li><li>Owned bug fixes, code reviews and production deployments.</li></ul><div class="tags"><span class="tag">.NET Core</span><span class="tag">SQL Server</span><span class="tag">Azure Pipelines</span></div></details></div>
+<div class="xp"><details><summary><strong>Senior / Software Analyst</strong><span class="when">Feb 2021 – Oct 2023</span><span>Capgemini. Client: GE HealthCare</span></summary><ul><li>Built a Key Vault service to store application credentials securely.</li><li>Developed Hangfire background jobs, mail reading and cash reporting.</li><li>Created document generation APIs with Syncfusion, LibreOffice and DocuSign tags.</li><li>Automated email with SMTP, POP3 and Microsoft Graph; integrated Box Drive.</li><li>Documented design, code and UI in Confluence.</li></ul><div class="tags"><span class="tag">Key Vault</span><span class="tag">Hangfire</span><span class="tag">Microsoft Graph</span></div></details></div>
   </div>
 </section>
 
 <section id="skills">
-  <h2>how the stack was built</h2>
+  <h2>How the stack was built</h2>
   <p style="margin-bottom:2rem">No percentage bars. Here is what each role added to the toolkit, in order.</p>
-  <div class="growth-log">
-    <div class="commit">
-      <div class="commit-head"><b>2021 GE HealthCare</b> Capgemini</div>
-      <div class="commit-title">Foundations: secure services and background processing</div>
-      <ul class="diff"><li>SQL Server, Oracle DB2</li><li>Key-vault services, Hangfire background jobs</li><li>SMTP / POP3 / Graph email automation, Box Drive API</li><li>AZ-900 Azure Fundamentals, SOLID principles and design patterns</li></ul>
+  <div class="journey">
+    <div class="j-card">
+      <div class="j-head"><b>2021 GE HealthCare</b> Capgemini</div>
+      <div class="j-title">Foundations: secure services and background processing</div>
+      <ul class="j-list"><li>SQL Server, Oracle DB2</li><li>Confluence documentation</li><li>Key-vault services, Hangfire background jobs</li><li>SMTP / POP3 / Graph email automation, Box Drive API</li><li>AZ-900 Azure Fundamentals, SOLID principles and design patterns</li></ul>
     </div>
-    <div class="commit">
-      <div class="commit-head"><b>2023 Caterpillar</b> Capgemini</div>
-      <div class="commit-title">Scaling up: architecture and delivery pipelines</div>
-      <ul class="diff"><li>Three-tier architecture</li><li>Azure DevOps CI/CD pipelines, build agents and release configs</li><li>Structured code review practices</li></ul>
+    <div class="j-card">
+      <div class="j-head"><b>2023 Caterpillar</b> Capgemini</div>
+      <div class="j-title">Scaling up: architecture and delivery pipelines</div>
+      <ul class="j-list"><li>Three-tier architecture</li><li>Azure DevOps CI/CD pipelines, build agents and release configs</li><li>Structured code review practices</li></ul>
     </div>
-    <div class="commit">
-      <div class="commit-head"><b>2024 AdvantageGo</b> Sapiens</div>
-      <div class="commit-title">Current: distributed systems and ownership</div>
-      <ul class="diff"><li>Microservices architecture</li><li>PowerShell deployment scripting, IIS deployment</li><li>Azure Boards / TFS, Confluence documentation</li></ul>
+    <div class="j-card">
+      <div class="j-head"><b>2024 AdvantageGo</b> Sapiens (previously part of Coforge)</div>
+      <div class="j-title">Current: distributed systems and ownership</div>
+      <ul class="j-list"><li>Microservices architecture for a London Lloyd's market insurance product</li><li>Policy and claims APIs</li><li>PowerShell deployment scripting, IIS deployment</li><li>Azure Boards / TFS</li></ul>
     </div>
   </div>
 
   <h3 style="font-size:.95rem;margin-bottom:1.1rem">Full toolkit today</h3>
   <div class="stack-grid">
-    <div class="stack-cat"><h3>backend</h3><div class="tags"><span class="tag">C#</span><span class="tag">.NET Core</span><span class="tag">.NET 5/6</span><span class="tag">.NET Framework</span><span class="tag">ASP.NET MVC</span><span class="tag">EF Core</span><span class="tag">LINQ</span><span class="tag">OOP</span><span class="tag">Python 3.x</span></div></div>
-    <div class="stack-cat"><h3>ai and agents</h3><div class="tags"><span class="tag">Claude</span><span class="tag">GitHub Copilot</span><span class="tag">RAG</span><span class="tag">Semantic Kernel</span><span class="tag">pgvector</span></div></div>
-    <div class="stack-cat"><h3>api and architecture</h3><div class="tags"><span class="tag">REST Web API</span><span class="tag">Microservices</span><span class="tag">Clean Architecture</span><span class="tag">Three-tier</span><span class="tag">SOLID</span></div></div>
-    <div class="stack-cat"><h3>database</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">DB2</span></div></div>
-    <div class="stack-cat"><h3>frontend</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Angular</span></div></div>
-    <div class="stack-cat"><h3>devops and cloud</h3><div class="tags"><span class="tag">Azure CI/CD</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">NuGet</span><span class="tag">npm</span><span class="tag">Azure Functions</span><span class="tag">Azure Key Vault</span><span class="tag">AZ-900</span></div></div>
-    <div class="stack-cat"><h3>tools and practices</h3><div class="tags"><span class="tag">Visual Studio / Code</span><span class="tag">SSMS</span><span class="tag">Postman</span><span class="tag">SoapUI</span><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span></div></div>
+    <div class="stack-cat"><h3>Backend</h3><div class="tags"><span class="tag">C#</span><span class="tag">.NET Core</span><span class="tag">.NET 5/6/8/11</span><span class="tag">.NET Framework</span><span class="tag">ASP.NET MVC</span><span class="tag">EF Core</span><span class="tag">LINQ</span><span class="tag">OOP</span><span class="tag">Python 3.x</span></div></div>
+    <div class="stack-cat"><h3>AI and Agents</h3><div class="tags"><span class="tag">Claude</span><span class="tag">GitHub Copilot</span><span class="tag">RAG</span><span class="tag">Ollama (Llama 3.2)</span><span class="tag">OpenAI</span><span class="tag">pgvector</span></div></div>
+    <div class="stack-cat"><h3>API and Architecture</h3><div class="tags"><span class="tag">REST Web API</span><span class="tag">Microservices</span><span class="tag">Clean Architecture</span><span class="tag">Three-tier</span><span class="tag">SOLID</span></div></div>
+    <div class="stack-cat"><h3>Security and Identity</h3><div class="tags"><span class="tag">PQC: ML-KEM</span><span class="tag">PQC: ML-DSA</span><span class="tag">JWT</span><span class="tag">OIDC</span><span class="tag">OAuth 2.0</span><span class="tag">Okta</span></div></div>
+    <div class="stack-cat"><h3>Database</h3><div class="tags"><span class="tag">SQL Server</span><span class="tag">DB2</span></div></div>
+    <div class="stack-cat"><h3>Frontend</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Angular</span></div></div>
+    <div class="stack-cat"><h3>DevOps and Cloud</h3><div class="tags"><span class="tag">Azure CI/CD</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">NuGet</span><span class="tag">npm</span><span class="tag">Azure Functions</span><span class="tag">Azure Key Vault</span><span class="tag">AZ-900</span></div></div>
+    <div class="stack-cat"><h3>Tools and Practices</h3><div class="tags"><span class="tag">Visual Studio / Code</span><span class="tag">SSMS</span><span class="tag">Postman</span><span class="tag">SoapUI</span><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span></div></div>
   </div>
 </section>
 
 <section id="education">
-  <h2>education and achievements</h2>
+  <h2>Education and achievements</h2>
   <div class="edu-primary">
     <h3>Master of Computer Applications (MCA)</h3>
     <div>Aligarh Muslim University, CGPA 8.1, Jul 2017 to Aug 2020</div>
@@ -325,9 +344,10 @@ footer{padding:1.5rem 1.25rem}
 </section>
 
 <section id="projects">
-  <h2>projects and open source</h2>
-  <p class="note">Client work for AdvantageGo, Capgemini and GE HealthCare is under NDA, so it isn't linked here. These are earlier, self-directed projects from university.</p>
+  <h2>Projects and open source</h2>
+  <p class="note">Client work for AdvantageGo, Capgemini and GE HealthCare is under NDA, so it isn't linked here. These are my self-directed projects.</p>
   <div class="card-grid">
+    <div class="card"><h3>PharmacyApp</h3><p>A pharmacy dashboard for medicines and sales, with an ASP.NET Core API and a React front end. Includes global error handling, correlation IDs, Serilog logging and OpenTelemetry.</p><div class="tags"><span class="tag">.NET 8</span><span class="tag">React</span><span class="tag">Swagger</span><span class="tag">OpenTelemetry</span></div><a class="link" href="https://github.com/SudhanshuSingh100/PharmacyApp" target="_blank" rel="noopener">View on GitHub</a></div>
     <div class="card"><h3>AMU Professor Recruit 1.0</h3><span class="meta">Aug 2019 to Nov 2019</span><p>A university faculty recruitment and selection workflow system built for AMU.</p><a class="link" href="https://github.com/SudhanshuSingh100/AMUProfessorRecruit" target="_blank" rel="noopener">View on GitHub</a></div>
     <div class="card"><h3>Phishing Website Detection</h3><span class="meta">Feb 2019 to May 2019</span><p>A machine learning model using a Random Forest algorithm to flag phishing links.</p><a class="link" href="https://github.com/SudhanshuSingh100/Detect-phishLink" target="_blank" rel="noopener">View on GitHub</a></div>
     <div class="card"><h3>Why Aligarh</h3><span class="meta">2020</span><p>A guide to my hometown, built to highlight local spots worth visiting.</p><a class="link" href="https://sudhanshusingh100.github.io/whyAligarh/" target="_blank" rel="noopener">Visit site</a></div>
@@ -336,7 +356,7 @@ footer{padding:1.5rem 1.25rem}
 </section>
 
 <section id="contact">
-  <h2>get in touch</h2>
+  <h2>Get in touch</h2>
   <div class="contact-row">
     <p>Open to backend and full-stack .NET roles, and happy to talk shop about clean architecture, Azure or building with AI agents. The fastest way to reach me is email.</p>
     <ul class="contact-links">
